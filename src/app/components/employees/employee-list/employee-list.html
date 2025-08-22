@@ -1,0 +1,145 @@
+<div class="employee-list-container">
+  <div class="header">
+    <h1>Employees</h1>
+    <button class="btn btn-primary" routerLink="/employees/add">
+      <span class="icon">+</span>
+      Add Employee
+    </button>
+  </div>
+
+  <div class="card filter-section">
+    <div class="filter-field">
+      <label for="search">Search Employees</label>
+      <div class="input-container">
+        <input 
+          id="search"
+          type="text" 
+          (keyup)="applyFilter($event)" 
+          placeholder="Search by name, email..."
+          class="search-input">
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+
+    <div class="filter-field">
+      <label for="department">Department</label>
+      <select 
+        id="department" 
+        [(ngModel)]="selectedDepartment" 
+        (change)="filterByDepartment()"
+        class="department-select">
+        <option value="">All Departments</option>
+        <option *ngFor="let dept of departments" [value]="dept.departmentId">
+          {{ dept.departmentName }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          
+          <th class="sortable" (click)="sort('name')">
+            Name 
+            <span class="sort-indicator" [class.active]="sortColumn === 'name'">
+              {{ getSortDirection('name') }}
+            </span>
+          </th>
+          <th class="sortable" (click)="sort('email')">
+            Email 
+            <span class="sort-indicator" [class.active]="sortColumn === 'email'">
+              {{ getSortDirection('email') }}
+            </span>
+          </th>
+          <th class="sortable" (click)="sort('department')">
+            Department 
+            <span class="sort-indicator" [class.active]="sortColumn === 'department'">
+              {{ getSortDirection('department') }}
+            </span>
+          </th>
+          <th class="sortable" (click)="sort('salary')">Salary
+            <span class="sort-indicator" [class.active]="sortColumn === 'salary'">
+              {{ getSortDirection('salary') }}
+            </span>
+          </th>
+          <th class="sortable" (click)="sort('status')">
+            Status 
+            <span class="sort-indicator" [class.active]="sortColumn === 'status'">
+              {{ getSortDirection('status') }}
+            </span>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of paginatedData" class="data-row">
+          
+          <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ getDepartmentName(employee.departmentId) }}</td>
+          <td>{{employee.salary | currency:'INR'}}</td>
+          <td>
+            <span class="status-chip" [class.active]="employee.isActive" [class.inactive]="!employee.isActive">
+              {{ employee.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button 
+                class="btn btn-icon" 
+                [routerLink]="['/employees/edit']"
+                [queryParams]="{id: employee.employeeId}"
+                title="Edit Employee">
+                ✏️
+              </button>
+              <button 
+                class="btn btn-icon btn-secondary" 
+                [routerLink]="['/employees/details']"
+                [queryParams]="{id: employee.employeeId}"
+                title="Delete Employee">
+                👁️
+              </button>
+              <button 
+                class="btn btn-icon btn-danger" 
+                (click)="deleteEmployee(employee)"
+                title="Delete Employee">
+                🗑️
+              </button>
+              
+            </div>
+            
+          </td>
+        </tr>
+        <tr *ngIf="paginatedData.length === 0" class="no-data-row">
+          <td colspan="6" class="no-data">
+            <div class="no-data-message">
+              <span class="no-data-icon">📄</span>
+              <p>No employees found</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <div class="pagination-info">
+        Showing {{ getStartIndex() + 1 }} to {{ getEndIndex() }} of {{ filteredData.length }} entries
+      </div>
+      <div class="pagination-controls">
+        <label for="pageSize">Show: </label>
+        <select id="pageSize" [(ngModel)]="pageSize" (change)="onPageSizeChange()">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="25">25</option>
+          <option value="100">100</option>
+        </select>
+        
+        <button class="btn btn-sm" (click)="previousPage()" [disabled]="currentPage === 0">Previous</button>
+        <span class="page-info">Page {{ currentPage + 1 }} of {{ getTotalPages() }}</span>
+        <button class="btn btn-sm" (click)="nextPage()" [disabled]="currentPage >= getTotalPages() - 1">Next</button>
+      </div>
+    </div>
+  </div>
+</div>

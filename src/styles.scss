@@ -1,1 +1,170 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+:root {
+  --mat-primary: #441717;
+  --mat-primary-darker: #351111;
+  --mat-primary-lighter: #662424;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background-color: var(--mat-primary) !important;
+}
+
+.mat-mdc-button.mat-primary {
+  color: var(--mat-primary) !important;
+}
+
+.mat-mdc-fab.mat-primary {
+  background-color: var(--mat-primary) !important;
+}
+
+.mat-mdc-mini-fab.mat-primary {
+  background-color: var(--mat-primary) !important;
+}
+
+.mat-mdc-progress-bar-fill::after {
+  background-color: var(--mat-primary) !important;
+}
+
+.mat-mdc-checkbox.mat-primary {
+  --mdc-checkbox-selected-checkmark-color: #ffffff;
+  --mdc-checkbox-selected-focus-icon-color: var(--mat-primary);
+  --mdc-checkbox-selected-hover-icon-color: var(--mat-primary);
+  --mdc-checkbox-selected-icon-color: var(--mat-primary);
+  --mdc-checkbox-selected-pressed-icon-color: var(--mat-primary);
+}
+
+.mat-calendar-body-selected {
+  background-color: var(--mat-primary) !important;
+  color: #ffffff !important;
+}
+
+.mat-mdc-tab .mdc-tab__text-label {
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.mat-mdc-tab:not(.mat-mdc-tab-disabled).mdc-tab--active .mdc-tab__text-label {
+  color: var(--mat-primary);
+}
+
+.mat-mdc-tab-header .mat-mdc-tab-header-pagination-chevron {
+  border-color: rgba(0, 0, 0, 0.87);
+}
+
+.mat-mdc-tab-group.mat-primary .mdc-tab-indicator__content--underline {
+  border-color: var(--mat-primary);
+}
+
+.mat-mdc-paginator-icon {
+  fill: rgba(0, 0, 0, 0.54);
+}
+
+.mdc-text-field--filled.mdc-text-field--focused:not(.mdc-text-field--disabled) .mdc-floating-label {
+  color: var(--mat-primary) !important;
+}
+
+/* Import Material Icons font */
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined');
+
+/* Ensure proper Material Icons display */
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 24px !important;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* MatIcon component styling */
+mat-icon {
+  font-family: 'Material Icons' !important;
+  font-size: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 24px !important;
+  box-sizing: content-box;
+  vertical-align: middle;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Navigation list icons */
+mat-nav-list mat-icon {
+  margin-right: 16px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+/* Form field icons */
+mat-form-field mat-icon {
+  color: rgba(0, 0, 0, 0.54);
+}
+
+/* Button icons */
+button[mat-button] mat-icon,
+button[mat-raised-button] mat-icon,
+button[mat-stroked-button] mat-icon {
+  margin-right: 8px;
+}
+
+/* Icon buttons */
+button[mat-icon-button] mat-icon {
+  margin: 0;
+}
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined');
+
+/* Material Icons Fix */
+mat-icon {
+  font-family: 'Material Icons' !important;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 24px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f5f5f5;
+}
+
+.mat-mdc-card {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.content-container {
+  margin: 20px;
+  padding: 20px;
+}

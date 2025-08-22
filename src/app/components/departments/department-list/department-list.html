@@ -1,0 +1,95 @@
+<div class="department-list-container">
+  <div class="header">
+    <h1>Departments</h1>
+    <button class="btn btn-primary" routerLink="/departments/add">
+      <span class="icon">+</span>
+      Add Department
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="search-field">
+      <label for="search">Search Departments</label>
+      <div class="input-container">
+        <input 
+          id="search"
+          type="text" 
+          (keyup)="applyFilter($event)" 
+          placeholder="Search by name..."
+          class="search-input">
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="sortable" (click)="sort('departmentId')">
+            ID 
+            <span class="sort-indicator" [class.active]="sortColumn === 'departmentId'">
+              {{ getSortDirection('departmentId') }}
+            </span>
+          </th>
+          <th class="sortable" (click)="sort('departmentName')">
+            Department Name 
+            <span class="sort-indicator" [class.active]="sortColumn === 'departmentName'">
+              {{ getSortDirection('departmentName') }}
+            </span>
+          </th>
+          <th>Description</th>
+          <th class="sortable" (click)="sort('employeeCount')">
+            No. Employees 
+            <span class="sort-indicator" [class.active]="sortColumn === 'employeeCount'">
+              {{ getSortDirection('employeeCount') }}
+            </span>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let department of paginatedData" class="data-row">
+          <td>{{ department.departmentId }}</td>
+          <td>{{ department.departmentName }}</td>
+          <td>{{ department.description }}</td>
+          <td>{{ getEmployeeCount(department.departmentId) }}</td>
+          <td>
+            <div class="action-btnns">
+              <button 
+                class="btn btn-icon" 
+                [routerLink]="['/departments/edit']"
+                [queryParams]="{id: department.departmentId}"
+                title="Edit Department">
+                ✏️
+              </button>
+              <button 
+                class="btn btn-icon btn-danger" 
+                (click)="deleteDepartment(department)"
+                
+                title="Delete Department">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <div class="pagination-info">
+        Showing {{ getStartIndex() + 1 }} to {{ getEndIndex() }} of {{ filteredData.length }} entries
+      </div>
+      <div class="pagination-controls">
+        <label for="pageSize">Show: </label>
+        <select id="pageSize" [(ngModel)]="pageSize" (change)="onPageSizeChange()">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="25">25</option>
+        </select>
+        
+        <button class="btn btn-sm" (click)="previousPage()" [disabled]="currentPage === 0">Previous</button>
+        <span class="page-info">Page {{ currentPage + 1 }} of {{ getTotalPages() }}</span>
+        <button class="btn btn-sm" (click)="nextPage()" [disabled]="currentPage >= getTotalPages() - 1">Next</button>
+      </div>
+    </div>
+  </div>
+</div>

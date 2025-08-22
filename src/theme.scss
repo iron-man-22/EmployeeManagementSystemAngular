@@ -1,0 +1,52 @@
+@use '@angular/material' as mat;
+@use 'sass:map';
+@use 'sass:color';
+
+// Include the common styles for Angular Material
+@include mat.core();
+
+// Define our custom primary color
+$primary-color:  #007bff;
+
+// Create the palette using Material's functions
+$my-primary: (
+  50: #f7e6e6,
+  100: #edc1c1,
+  200: #e29898,
+  300: #d66f6f,
+  400: #cd5050,
+  500: #441717,  // Our main color
+  600: #3d1515,
+  700: #331111,
+  800: #2a0e0e,
+  900: #200808,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+// Define the palettes
+$my-primary-palette: mat.define-palette($my-primary, 500);
+$my-accent-palette: mat.define-palette(mat.$amber-palette);
+$my-warn-palette: mat.define-palette(mat.$red-palette);
+
+// Create the theme
+$my-theme: mat.define-light-theme((
+  color: (
+    primary: $my-primary-palette,
+    accent: $my-accent-palette,
+    warn: $my-warn-palette
+  )
+));
+
+// Apply the theme to all Angular Material components
+@include mat.all-component-themes($my-theme);

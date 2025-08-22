@@ -1,0 +1,149 @@
+<div class="employee-form-container">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">{{isEditing ? 'Edit Employee' : 'Add New Employee'}}</h2>
+    </div>
+    <div class="card-content">
+      <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="firstName">First Name <span class="starspan">*</span></label>
+            <input 
+              id="firstName"
+              type="text" 
+              formControlName="firstName" 
+              placeholder="Enter first name"
+              >
+              @if(employeeForm.controls['firstName'].errors?.['required'] && employeeForm.controls['firstName'].touched){
+                <div class="error-message">
+                    First name is required
+                </div>
+              }
+            
+          </div>
+          <div class="form-field">
+            <label for="lastName">Last Name <span class="starspan">*</span></label>
+            <input 
+              id="lastName"
+              type="text" 
+              formControlName="lastName" 
+              placeholder="Enter last name"
+              >
+             @if(employeeForm.controls['lastName'].errors?.['required'] && employeeForm.controls['lastName'].touched){
+                <div class="error-message">
+                    Last name is required
+                </div>
+              }
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email <span class="starspan">*</span></label>
+          <input 
+            id="email"
+            type="email" 
+            formControlName="email" 
+            placeholder="Enter email"
+            >
+          
+          @if(employeeForm.controls['email'].errors?.['required'] && employeeForm.controls['email'].touched){
+              <div class="error-message">
+                Email is required
+              </div>
+          }
+          @if(isMailExist()){
+            <div class="emessage">{{errMessage}}</div>
+          }
+           @if(employeeForm.controls['email'].errors?.['email'] && employeeForm.controls['email'].touched){
+              <div class="error-message">
+                Please enter a valid email
+              </div>
+          }
+         
+        </div>
+
+        <div class="form-field">
+          <label for="phone">Phone</label>
+          <input 
+            id="phone"
+            type="tel" 
+            formControlName="phone" 
+            placeholder="Enter phone number"
+            maxlength="10"
+            (keypress)="onlyNumbers($event)"
+           >
+        </div>
+        @if(employeeForm.controls['phone'].errors?.['pattern']){
+          <div class="error-message">
+            Please enter a valid 10-digit phone number
+          </div>
+        }
+
+        <div class="form-field">
+          <label for="departmentId">Department <span class="starspan">*</span></label>
+          <select 
+            id="departmentId"
+            formControlName="departmentId"
+            [class.error]="employeeForm.get('departmentId')?.invalid && employeeForm.get('departmentId')?.touched">
+            <option value="">Select Department</option>
+            <option *ngFor="let dept of departments" [value]="dept.departmentId">
+              {{dept.departmentName}}
+            </option>
+          </select>
+          <div class="error-message" *ngIf="employeeForm.get('departmentId')?.hasError('required') && employeeForm.get('departmentId')?.touched">
+            Department is required
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="salary">Salary <span class="starspan">*</span></label>
+          <input 
+            id="salary"
+            type="text" 
+            formControlName="salary" 
+            placeholder="Enter salary"
+            [class.error]="employeeForm.get('salary')?.invalid && employeeForm.get('salary')?.touched"
+            (keypress)="allowOnlyNumbers($event)">
+          <div class="error-message" *ngIf="employeeForm.get('salary')?.hasError('required') && employeeForm.get('salary')?.touched">
+            Salary is required
+          </div>
+          <div class="error-message" *ngIf="employeeForm.get('salary')?.hasError('min') && employeeForm.get('salary')?.touched">
+            Salary must be greater than 0
+          </div>
+          <div class="error-message" *ngIf="employeeForm.get('salary')?.hasError('notNumber') && employeeForm.get('salary')?.touched">
+              Please enter salary in numbers only
+          </div>
+
+        </div>
+
+        <div class="form-field">
+          <label for="hireDate">Hire Date</label>
+          <input 
+            id="hireDate"
+            type="date" 
+            formControlName="hireDate"
+            [class.error]="employeeForm.get('hireDate')?.invalid && employeeForm.get('hireDate')?.touched">
+          <div class="error-message" *ngIf="employeeForm.get('hireDate')?.hasError('required') && employeeForm.get('hireDate')?.touched">
+            Hire date is required
+          </div>
+        </div>
+        
+        <div class="form-field checkbox-field">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              formControlName="isActive">
+            <span class="checkbox-text">Active Employee</span>
+          </label>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" routerLink="/employees">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="employeeForm.invalid || loading">
+            {{isEditing ? 'Update' : 'Create'}}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

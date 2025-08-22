@@ -1,0 +1,40 @@
+<div class="department-form-container">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">{{isEditing ? 'Edit Department' : 'Add New Department'}}</h2>
+    </div>
+    <div class="card-content">
+      <form [formGroup]="departmentForm" (ngSubmit)="onSubmit()">
+        <div class="form-field">
+          <label for="departmentName">Department Name *</label>
+          <input 
+            id="departmentName"
+            type="text" 
+            formControlName="departmentName" 
+            placeholder="Enter department name"
+            [class.error]="departmentForm.get('departmentName')?.invalid && departmentForm.get('departmentName')?.touched">
+          <div class="error-message" *ngIf="departmentForm.get('departmentName')?.hasError('required') && departmentForm.get('departmentName')?.touched">
+            Department name is required
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="description">Description</label>
+          <textarea 
+            id="description"
+            formControlName="description" 
+            placeholder="Enter department description" 
+            rows="4">
+          </textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" routerLink="/departments">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="departmentForm.invalid || loading">
+            {{isEditing ? 'Update' : 'Create'}}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

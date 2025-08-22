@@ -1,0 +1,151 @@
+<div class="employee-details-container">
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-left">
+      <button class="btn btn-secondary" (click)="goBack()" title="Go Back">
+        <span class="icon">←</span>
+        Back
+      </button>
+      <h1>Employee Details</h1>
+    </div>
+    <div class="header-actions" *ngIf="employee && !isLoading">
+      <button 
+        class="btn btn-primary" 
+        (click)="editEmployee()"
+        title="Edit Employee">
+        <span class="icon">✏️</span>
+        Edit
+      </button>
+      <button 
+        class="btn btn-danger" 
+        (click)="deleteEmployee()"
+        title="Delete Employee">
+        <span class="icon">🗑️</span>
+        Delete
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="card loading-card">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p>Loading employee details...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="card error-card">
+    <div class="error-content">
+      <span class="error-icon">⚠️</span>
+      <h3>Error</h3>
+      <p>{{ errorMessage }}</p>
+      <button class="btn btn-primary" (click)="loadEmployeeDetails()">
+        Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Employee Details Content -->
+  <div *ngIf="employee && !isLoading" class="details-content">
+    <!-- Employee Overview Card -->
+    <div class="card overview-card">
+      <div class="overview-header">
+        <div class="employee-avatar">
+          <span class="avatar-text">
+            {{ employee.firstName.charAt(0) }}{{ employee.lastName.charAt(0) }}
+          </span>
+        </div>
+        <div class="employee-basic-info">
+          <h2 class="employee-name">{{ getFullName() }}</h2>
+          <p class="employee-id">ID: {{ employee.employeeId }}</p>
+          <span class="status-chip" [class]="getStatusClass()">
+            {{ getStatusText() }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Information Card -->
+    <div class="card info-card">
+      <div class="card-header">
+        <h3>
+          <span class="section-icon">👤</span>
+          Personal Information
+        </h3>
+      </div>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>First Name</label>
+          <span class="info-value">{{ employee?.firstName }}</span>
+        </div>
+        <div class="info-item">
+          <label>Last Name</label>
+          <span class="info-value">{{ employee?.lastName }}</span>
+        </div>
+        <div class="info-item">
+          <label>Email Address</label>
+          <span class="info-value">
+            <a [href]="'mailto:' + employee?.email" class="email-link">
+              {{ employee?.email }}
+            </a>
+          </span>
+        </div>
+        <div class="info-item" *ngIf="employee.phone">
+          <label>Phone Number</label>
+          <span class="info-value">{{ employee?.phone }}</span>
+        </div>
+      </div>
+      <div class="card-header">
+        <h3>
+          <span class="section-icon">💼</span>
+          Employment Information
+        </h3>
+      </div>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Department</label>
+          <span class="info-value">{{ getDepartmentName() }}</span>
+        </div>
+        <div class="info-item">
+          <label>Salary</label>
+          <span class="info-value salary-value">{{ employee?.salary | currency:'INR'}}</span>
+        </div>
+        <div class="info-item" *ngIf="employee.hireDate">
+          <label>Hire Date</label>
+          <span class="info-value">{{ employee?.hireDate | date:'mediumDate' }}</span>
+        </div>
+        <div class="info-item">
+          <label>Employment Status</label>
+          <span class="info-value">
+            <span class="status-chip" [class]="getStatusClass()">
+              {{ getStatusText() }}
+            </span>
+          </span>
+        </div>
+      </div>
+      <div class="card-header">
+        <h3>
+          <span class="section-icon">🏢</span>
+          Department Information
+        </h3>
+      </div>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Department ID</label>
+          <span class="info-value">{{ department?.departmentId }}</span>
+        </div>
+        <div class="info-item">
+          <label>Department Name</label>
+          <span class="info-value">{{ department?.departmentName }}</span>
+        </div>
+        <div class="info-item full-width" *ngIf="department?.description">
+          <label>Description</label>
+          <span class="info-value">{{ department?.description}}</span>
+        </div>
+          
+      </div>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="dashboard-container">
+  <div class="stats-cards">
+    <div class="stat-card">
+      <div class="stat-value">{{totalEmployees}}</div>
+      <div class="stat-label">Total Employees</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-value">{{totalDepartments}}</div>
+      <div class="stat-label">Departments</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-value">{{activeEmployees}}</div>
+      <div class="stat-label">Active Employees</div>
+    </div>
+  </div>
+
+  <div class="recent-section">
+    <div class="recent-card">
+      <div class="recent-title">Recent Employees</div>
+      <div class="recent-list">
+        <div class="recent-item" *ngFor="let employee of recentEmployees">
+          <span class="recent-name">{{employee.firstName}} {{employee.lastName}}</span>
+          <span class="recent-email">{{employee.email}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
